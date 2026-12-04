@@ -28,6 +28,8 @@ Une application web pour vendre mes services de design sportif : portfolio filtr
 | Wireframes | [design/wireframes/](design/wireframes/) |
 | Propositions IA | [design/propositions/](design/propositions/) |
 | Critique | [design/critique.md](design/critique.md) |
+| Données JSON | [data.json](data.json) |
+| Application (recherche + filtres) | [app/](app/) · [voir en ligne](https://zinedine-a18.github.io/Sm-c3b/app/) |
 
 ## 🛠️ Technologies
 
