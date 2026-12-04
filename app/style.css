@@ -393,3 +393,61 @@ a { color: inherit; }
 }
 .badge--dispo { background: var(--accent); color: var(--texte); }       /* 7,1:1 */
 .badge--complet { background: var(--texte); color: var(--fond); border: 1px solid var(--fond); }
+
+/* 14. Recherche instantanée */
+.recherche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-m);
+}
+.recherche label,
+.formulaire label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.recherche input,
+.formulaire input,
+.formulaire textarea {
+  min-height: var(--cible);
+  padding: 12px var(--espace-m);
+  border: 2px solid var(--texte);
+  border-radius: 12px;
+  background: var(--blanc);
+  color: var(--texte);
+  font: inherit;
+}
+.recherche input:focus-visible,
+.formulaire input:focus-visible,
+.formulaire textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 15. Formulaire de contact */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+  max-width: 560px;
+}
+.formulaire__bouton {
+  align-self: flex-start;
+  min-height: var(--cible);
+  margin-top: var(--espace-s);
+  padding: 0 var(--espace-l);
+  border: 0;
+  border-radius: 40px;
+  background: var(--texte);
+  color: var(--fond);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.formulaire__bouton:hover { background: var(--accent-fonce); }
+.formulaire__erreur { color: var(--erreur); font-weight: 700; }
+.formulaire__confirmation { color: #1E6B34; font-weight: 700; }   /* vert foncé : 6,1:1 */
