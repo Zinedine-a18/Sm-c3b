@@ -18,7 +18,7 @@
       <ul class="nav">
         <li><a href="#realisations">Portfolio</a></li>
         <li><a href="#avis">Avis</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#ecrire">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -32,7 +32,7 @@
       <ul class="hero__liens">
         <li><a href="#realisations"><small>01</small>Portfolio</a></li>
         <li><a href="#avis"><small>02</small>Avis</a></li>
-        <li><a href="#contact"><small>03</small>Contact</a></li>
+        <li><a href="#ecrire"><small>03</small>Contact</a></li>
       </ul>
     </section>
 
@@ -43,10 +43,16 @@
         <p class="section__sous-titre">Branding · Sport design</p>
       </div>
 
+      <!-- Recherche instantanée -->
+      <div class="recherche">
+        <label for="recherche">Rechercher une réalisation</label>
+        <input type="search" id="recherche" placeholder="Ex : basket, Lausanne, logo…" autocomplete="off">
+      </div>
+
       <div class="filtres" role="group" aria-label="Filtrer les réalisations">
-        <button type="button" class="filtre" aria-pressed="true">Tout</button>
-        <button type="button" class="filtre" aria-pressed="false">Branding</button>
-        <button type="button" class="filtre" aria-pressed="false">Sport</button>
+        <button type="button" class="filtre" data-filtre="Tout" aria-pressed="true">Tout</button>
+        <button type="button" class="filtre" data-filtre="Branding" aria-pressed="false">Branding</button>
+        <button type="button" class="filtre" data-filtre="Sport Design" aria-pressed="false">Sport</button>
       </div>
 
       <p class="compteur" id="compteur" aria-live="polite"></p>
@@ -74,6 +80,24 @@
           <p class="avis__auteur">— Association sportive</p>
         </li>
       </ul>
+    </section>
+
+    <!-- Formulaire de contact (prototype : envoi simulé) -->
+    <section id="ecrire" class="section" aria-labelledby="titre-contact">
+      <div class="section__titre">
+        <h2 id="titre-contact">Me <span>contacter</span></h2>
+      </div>
+      <form id="form-contact" class="formulaire" novalidate>
+        <label for="champ-nom">Votre nom</label>
+        <input id="champ-nom" name="nom" type="text" autocomplete="name" required>
+
+        <label for="champ-message">Votre message</label>
+        <textarea id="champ-message" name="message" rows="4" required></textarea>
+
+        <p id="erreur-form" class="formulaire__erreur" role="alert" hidden></p>
+        <button type="submit" class="formulaire__bouton">Envoyer</button>
+        <p id="confirmation" class="formulaire__confirmation" role="status" hidden>✅ Merci, votre message a bien été enregistré.</p>
+      </form>
     </section>
 
     <!-- Bouton principal (fixe en bas sur mobile) -->
