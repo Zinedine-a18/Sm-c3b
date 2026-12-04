@@ -1,13 +1,19 @@
 // =========================================================
-// ZL DESIGN — Chargement des réalisations avec fetch()
-// Les 4 états de l'interface : chargement, succès, vide, erreur
-// Pas de framework : DOM pur et asynchrone.
+// ZL DESIGN — Réalisations : fetch, recherche, filtres, formulaire
+// Pas de framework : DOM pur et événements.
 // =========================================================
 
 const CHEMIN_DONNEES = "../data.json"; // data.json est à la racine du dépôt
 
 const conteneur = document.getElementById("liste-cartes");
 const compteur = document.getElementById("compteur");
+const champRecherche = document.getElementById("recherche");
+const boutonsFiltre = document.querySelectorAll(".filtre");
+
+// Collection complète gardée en mémoire (jamais modifiée)
+let toutesLesRealisations = [];
+// Filtre de catégorie actif : "Tout", "Branding" ou "Sport Design"
+let categorieActive = "Tout";
 
 // Petite sécurité : on échappe le texte avant de l'injecter dans le HTML
 function echapper(texte) {
@@ -19,9 +25,9 @@ function echapper(texte) {
 }
 
 // Fabrique le HTML d'une carte à partir d'une fiche du JSON
-function creerCarte(item, index) {
-  const numero = String(index + 1).padStart(2, "0");
-  const visuel = "visuel--" + ((index % 6) + 1); // visuels provisoires (6 variantes CSS)
+function creerCarte(item) {
+  const numero = String(item.id).padStart(2, "0");
+  const visuel = "visuel--" + (((item.id - 1) % 6) + 1); // visuels provisoires (6 variantes CSS)
   const dispo = item.estDisponible
     ? "<span class='badge badge--dispo'>Disponible</span>"
     : "<span class='badge badge--complet'>Complet</span>";
@@ -42,6 +48,33 @@ function creerCarte(item, index) {
   `;
 }
 
+// Affiche une liste de réalisations (ou l'état vide)
+function afficherRealisations(liste) {
+  if (liste.length === 0) {
+    conteneur.innerHTML = "<p class='etat etat-vide'>Aucune réalisation ne correspond à votre recherche.</p>";
+    compteur.textContent = "0 réalisation";
+    return;
+  }
+  conteneur.innerHTML = liste.map(creerCarte).join("");
+  compteur.textContent = liste.length + (liste.length > 1 ? " réalisations" : " réalisation");
+}
+
+// Combine la recherche par mot-clé ET le filtre de catégorie
+function appliquerFiltres() {
+  const motCle = champRecherche.value.toLowerCase().trim();
+
+  const resultats = toutesLesRealisations.filter(function (item) {
+    const bonneCategorie = categorieActive === "Tout" || item.categorie === categorieActive;
+    const texte = [item.titre, item.commune, item.client, item.type, item.tags.join(" ")]
+      .join(" ")
+      .toLowerCase();
+    return bonneCategorie && texte.includes(motCle);
+  });
+
+  afficherRealisations(resultats);
+}
+
+// 1. Chargement des données avec fetch (4 états)
 async function chargerRealisations() {
   if (!conteneur) return;
 
@@ -64,8 +97,8 @@ async function chargerRealisations() {
     }
 
     // État 2 — Succès
-    conteneur.innerHTML = donnees.map(creerCarte).join("");
-    compteur.textContent = donnees.length + " réalisations";
+    toutesLesRealisations = donnees;
+    afficherRealisations(toutesLesRealisations);
   } catch (erreur) {
     // État 4 — Erreur
     console.error("Détail technique :", erreur);
@@ -73,6 +106,43 @@ async function chargerRealisations() {
     compteur.textContent = "";
   }
 }
+
+// 2. Recherche instantanée : à chaque lettre tapée (événement input)
+champRecherche.addEventListener("input", appliquerFiltres);
+
+// 3. Boutons de filtre par catégorie (événement click)
+boutonsFiltre.forEach(function (bouton) {
+  bouton.addEventListener("click", function () {
+    categorieActive = bouton.dataset.filtre;
+    boutonsFiltre.forEach(function (b) {
+      b.setAttribute("aria-pressed", b === bouton ? "true" : "false");
+    });
+    appliquerFiltres();
+  });
+});
+
+// 4. Formulaire de contact : pas de rechargement (preventDefault)
+const formulaire = document.getElementById("form-contact");
+formulaire.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const nom = document.getElementById("champ-nom").value.trim();
+  const message = document.getElementById("champ-message").value.trim();
+  const erreur = document.getElementById("erreur-form");
+  const confirmation = document.getElementById("confirmation");
+
+  if (nom.length === 0 || message.length === 0) {
+    erreur.textContent = "Merci de remplir votre nom et votre message.";
+    erreur.hidden = false;
+    confirmation.hidden = true;
+    return;
+  }
+
+  // Prototype : l'envoi est simulé, rien n'est envoyé à un serveur
+  erreur.hidden = true;
+  confirmation.hidden = false;
+  formulaire.reset();
+});
 
 // Lancement automatique au chargement de la page
 chargerRealisations();
